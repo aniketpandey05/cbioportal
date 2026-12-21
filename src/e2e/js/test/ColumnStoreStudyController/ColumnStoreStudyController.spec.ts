@@ -44,11 +44,15 @@ describe('ColumnStoreStudyController E2E Tests', () => {
       // Verify nested cancerType fields are valid when present.
       // Some rows can omit nested objects depending on projection/mapping, but top-level cancerTypeId is required.
       const nestedCancerTypes = _.filter(studies, (study) => study.cancerType !== undefined && study.cancerType !== null);
+      // The nested cancerType follows the TypeOfCancer schema: it has cancerTypeId and name, and no legacy id field
       const allNestedCancerTypesValid = _.every(
         nestedCancerTypes,
-        (study) => (study.cancerType!.cancerTypeId || study.cancerType!.id) && study.cancerType!.name
+        (study) =>
+          _.isString(study.cancerType!.cancerTypeId) &&
+          !_.has(study.cancerType, 'id') &&
+          study.cancerType!.name
       );
-      expect(allNestedCancerTypesValid, 'Nested cancerType should include id/cancerTypeId and name when present').to.be.true;
+      expect(allNestedCancerTypesValid, 'Nested cancerType should include cancerTypeId and name, and no id field').to.be.true;
     });
   });
 
@@ -68,7 +72,9 @@ describe('ColumnStoreStudyController E2E Tests', () => {
       expect(study.allSampleCount).to.be.a('number');
       if (study.cancerType) {
         expect(study.cancerType.name).to.be.a('string').and.not.be.empty;
-        expect(study.cancerType.cancerTypeId || study.cancerType.id).to.be.a('string');
+        // The nested cancerType uses cancerTypeId, as in the TypeOfCancer schema, not the legacy id field
+        expect(study.cancerType.cancerTypeId).to.be.a('string', 'cancerType should have a cancerTypeId');
+        expect(study.cancerType, 'cancerType should not have an id field').to.not.have.property('id');
       }
     });
 
