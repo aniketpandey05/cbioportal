@@ -407,16 +407,15 @@ segfile.url=
 
 ## Bitly API Username and Key
 
-The following properties are used to provide shortened bookmarks to the cBioPortal:
+To shorten the links people share from the results and study view pages, set a Bitly access token:
 
 ```
-bitly.user=
-bitly.api_key=
+bitly.access.token=
 ```
 
-To obtain a bitly username and key, first register at: https://bitly.com/
+To get a token, register at https://bitly.com/ and create an access token in your account settings. See the [Bitly API documentation](https://dev.bitly.com/) for details.
 
-Then, go to: https://bitly.com/a/your\_api\_key
+**Note:** The frontend calls the Bitly API directly with this token, so the token is sent to every visitor's browser through `/config_service`. Use a token from a Bitly account that is only used for link shortening.
 
 **Note:** If you are developing on a local machine, and using localhost, the bitly URL shortening service will not work. This is because bitly will not shorten URLs for localhost. Once you deploy to your final server, the issue should go away.
 
