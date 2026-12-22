@@ -4,6 +4,7 @@
 #
 # Compares legacy co-expression endpoint with the new ClickHouse-backed endpoint.
 # Discovers test cases dynamically from the running cBioPortal instance.
+# Note: Legacy endpoint requires coexpression_enabled=true on the server.
 #
 # Usage: bash scripts/compare_coexpression_endpoints.sh [BASE_URL]
 #   BASE_URL defaults to http://localhost:8082
@@ -11,8 +12,8 @@
 set -euo pipefail
 
 BASE_URL="${1:-http://localhost:8082}"
-LEGACY_PATH="/api/molecular-profiles/co-expressions/fetch"
-NEW_PATH="/api/column-store/molecular-profiles/co-expressions/fetch"
+LEGACY_PATH="/api/legacy/molecular-profiles/co-expressions/fetch"
+NEW_PATH="/api/molecular-profiles/co-expressions/fetch"
 
 # Output files
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
@@ -112,7 +113,7 @@ for STUDY_ID in $STUDY_IDS; do
 
   # Pick one sample list: prefer _all, then any match
   SAMPLE_LIST_ID=$(echo "$SAMPLE_LISTS_JSON" | jq -r '.[].sampleListId' | \
-    grep -E '(_all$|rna_seq|mrna)' | head -1)
+    grep -E '(_all$|rna_seq|mrna)' | head -1 || true)
 
   if [ -z "$SAMPLE_LIST_ID" ]; then
     SAMPLE_LIST_ID=$(echo "$SAMPLE_LISTS_JSON" | jq -r '.[0].sampleListId')
@@ -166,7 +167,7 @@ while IFS='|' read -r PROFILE_A PROFILE_B SAMPLE_LIST GENE_NAME ENTREZ_ID; do
 
   # Call legacy endpoint
   LEGACY_START=$(python3 -c 'import time; print(int(time.time()*1000))')
-  LEGACY_RESPONSE=$(curl -sf -w '\n%{http_code}' \
+  LEGACY_RESPONSE=$(curl -s -w '\n%{http_code}' \
     "${BASE_URL}${LEGACY_PATH}?${PARAMS}" \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
@@ -179,7 +180,7 @@ while IFS='|' read -r PROFILE_A PROFILE_B SAMPLE_LIST GENE_NAME ENTREZ_ID; do
 
   # Call new endpoint
   NEW_START=$(python3 -c 'import time; print(int(time.time()*1000))')
-  NEW_RESPONSE=$(curl -sf -w '\n%{http_code}' \
+  NEW_RESPONSE=$(curl -s -w '\n%{http_code}' \
     "${BASE_URL}${NEW_PATH}?${PARAMS}" \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
@@ -243,10 +244,12 @@ pval_deltas = []
 for gid in overlap_ids:
     l = legacy_map[gid]
     n = new_map[gid]
-    corr_delta = abs(float(l['spearmansCorrelation']) - float(n['spearmansCorrelation']))
-    corr_deltas.append(corr_delta)
-    pval_delta = abs(float(l['pValue']) - float(n['pValue']))
-    pval_deltas.append(pval_delta)
+    if l.get('spearmansCorrelation') is not None and n.get('spearmansCorrelation') is not None:
+        corr_delta = abs(float(l['spearmansCorrelation']) - float(n['spearmansCorrelation']))
+        corr_deltas.append(corr_delta)
+    if l.get('pValue') is not None and n.get('pValue') is not None:
+        pval_delta = abs(float(l['pValue']) - float(n['pValue']))
+        pval_deltas.append(pval_delta)
 
 if corr_deltas:
     max_corr = max(corr_deltas)
