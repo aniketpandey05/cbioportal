@@ -9,7 +9,6 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.TimeZone;
 import org.cbioportal.legacy.model.CancerStudy;
 import org.cbioportal.legacy.model.CancerStudyTags;
 import org.cbioportal.legacy.model.TypeOfCancer;
@@ -241,7 +240,6 @@ public class StudyControllerTest {
   public void getStudy() throws Exception {
 
     SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-    simpleDateFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
 
     CancerStudy cancerStudy = new CancerStudy();
     cancerStudy.setCancerStudyId(TEST_CANCER_STUDY_ID_1);
@@ -429,7 +427,6 @@ public class StudyControllerTest {
   private List<CancerStudy> createExampleStudies() throws ParseException {
 
     SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-    simpleDateFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
 
     List<CancerStudy> cancerStudyList = new ArrayList<>();
     CancerStudy cancerStudy1 = new CancerStudy();
