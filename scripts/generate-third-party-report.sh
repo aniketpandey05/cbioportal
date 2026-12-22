@@ -35,5 +35,17 @@ test -s "$sbom"
   sed '/./,$!d' "$license_report"
 } > "$rendered_report"
 
+# Keep the committed SBOM independent of the project version, so a version
+# bump in pom.xml (for example "Prepare for vX.Y.Z-SNAPSHOT") does not make
+# the check fail. The project's own component is recorded as version
+# "SNAPSHOT-PLACEHOLDER".
+project_version=$("$maven_bin" --batch-mode -q help:evaluate \
+  -Dexpression=project.version -DforceStdout)
+test -n "$project_version"
+sed -i \
+  -e "s|cbioportal@${project_version}?type=jar|cbioportal@SNAPSHOT-PLACEHOLDER?type=jar|g" \
+  -e "s|\"version\" : \"${project_version}\"|\"version\" : \"SNAPSHOT-PLACEHOLDER\"|" \
+  "$sbom"
+
 cp "$rendered_report" OPEN-SOURCE-DOCUMENTATION
 cp "$sbom" bom.json
