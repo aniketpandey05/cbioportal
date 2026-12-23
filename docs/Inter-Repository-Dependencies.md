@@ -20,9 +20,9 @@ in the packages:
 Code in cbioportal which is referenced directly by code in cbioportal-core consists of three
 enum class definitions.
 
-- cbioportal class [ResourceType](https://github.com/cBioPortal/cbioportal/blob/master/src/main/java/org/cbioportal/model/ResourceType.java) is imported by cbioportal-core class [ResourceDefinition](https://github.com/cBioPortal/cbioportal-core/blob/main/src/main/java/org/mskcc/cbio/portal/model/ResourceDefinition.java). This provides enum constants {STUDY, SAMPLE, PATIENT}.
-- cbioportal class [EntityType](https://github.com/cBioPortal/cbioportal/blob/master/src/main/java/org/cbioportal/model/EntityType.java) is imported by cbioportal-core class [ImportTabDelimData](https://github.com/cBioPortal/cbioportal-core/blob/main/src/main/java/org/mskcc/cbio/portal/scripts/ImportTabDelimData.java). This provides enum constants {GENE, GENESET, PHOSPHOPROTEIN, GENERIC_ASSAY}.
-- cbioportal class [CNA](https://github.com/cBioPortal/cbioportal/blob/master/src/main/java/org/cbioportal/model/CNA.java) is imported by cbioportal-core class [CnaEvent](https://github.com/cBioPortal/cbioportal-core/blob/main/src/main/java/org/mskcc/cbio/portal/model/CnaEvent.java). This provides enum constants {AMP, GAIN, DIPLOID, HETLOSS, HOMDEL}.
+- cbioportal class [ResourceType](https://github.com/cBioPortal/cbioportal/blob/v6.0.0/src/main/java/org/cbioportal/model/ResourceType.java) is imported by cbioportal-core class [ResourceDefinition](https://github.com/cBioPortal/cbioportal-core/blob/main/src/main/java/org/mskcc/cbio/portal/model/ResourceDefinition.java). This provides enum constants {STUDY, SAMPLE, PATIENT}.
+- cbioportal class [EntityType](https://github.com/cBioPortal/cbioportal/blob/v6.0.0/src/main/java/org/cbioportal/model/EntityType.java) is imported by cbioportal-core class [ImportTabDelimData](https://github.com/cBioPortal/cbioportal-core/blob/main/src/main/java/org/mskcc/cbio/portal/scripts/ImportTabDelimData.java). This provides enum constants {GENE, GENESET, PHOSPHOPROTEIN, GENERIC_ASSAY}.
+- cbioportal class [CNA](https://github.com/cBioPortal/cbioportal/blob/v6.0.0/src/main/java/org/cbioportal/model/CNA.java) is imported by cbioportal-core class [CnaEvent](https://github.com/cBioPortal/cbioportal-core/blob/main/src/main/java/org/mskcc/cbio/portal/model/CnaEvent.java). This provides enum constants {AMP, GAIN, DIPLOID, HETLOSS, HOMDEL}.
 
 The cbioportal-core import functionality code also relies on several packaged libraries in cbioportal.
 
@@ -34,7 +34,7 @@ cbioportal packaged library org.slf4j.slf4j-api (latest version) is used by thes
 - [JdbcUtil](https://github.com/cBioPortal/cbioportal-core/blob/main/src/main/java/org/mskcc/cbio/portal/dao/JdbcUtil.java)
 - [ProgressMonitor](https://github.com/cBioPortal/cbioportal-core/blob/main/src/main/java/org/mskcc/cbio/portal/util/ProgressMonitor.java)
 - [Patient](https://github.com/cBioPortal/cbioportal-core/blob/main/src/main/java/org/mskcc/cbio/portal/model/Patient.java)
-- [AccessControlImpl](https://github.com/cBioPortal/cbioportal-core/blob/main/src/main/java/org/mskcc/cbio/portal/util/internal/AccessControlImpl.java)
+- [AccessControlImpl](https://github.com/cBioPortal/cbioportal-core/blob/1.0.0/src/main/java/org/mskcc/cbio/portal/util/internal/AccessControlImpl.java)
 
 cbioportal packaged library org.springframework.security.spring-security.core (latest compatible version)
 and other related such as org.springframework.security.spring-security.web are used in these cbioportal-core classes:
@@ -46,23 +46,23 @@ and other related such as org.springframework.security.spring-security.web are u
 There are other (non-import) cbioportal-core uses of libraries packaged in cbioportal.
 
 cbioportal packaged libraries jakarta.servlet jakarta.servlet.http (ServletConfig, HttpServlet, ServletException, HttpServletRequest, HttpServletResponse} are used by these cbioportal-core classes:
-- [GetSurvivalDataJSON](https://github.com/cBioPortal/cbioportal-core/blob/main/src/main/java/org/mskcc/cbio/portal/servlet/GetSurvivalDataJSON.java)
-- [XDebug](https://github.com/cBioPortal/cbioportal-core/blob/main/src/main/java/org/mskcc/cbio/portal/util/XDebug.java)
-- [CalcCoExp](https://github.com/cBioPortal/cbioportal-core/blob/main/src/main/java/org/mskcc/cbio/portal/servlet/CalcCoExp.java)
-- [BioGeneServlet](https://github.com/cBioPortal/cbioportal-core/blob/main/src/main/java/org/mskcc/cbio/portal/servlet/BioGeneServlet.java)
-- [IGVLinkingJSON](https://github.com/cBioPortal/cbioportal-core/blob/main/src/main/java/org/mskcc/cbio/portal/servlet/IGVLinkingJSON.java)
+- [GetSurvivalDataJSON](https://github.com/cBioPortal/cbioportal-core/blob/1.0.0/src/main/java/org/mskcc/cbio/portal/servlet/GetSurvivalDataJSON.java)
+- [XDebug](https://github.com/cBioPortal/cbioportal-core/blob/1.0.0/src/main/java/org/mskcc/cbio/portal/util/XDebug.java)
+- [CalcCoExp](https://github.com/cBioPortal/cbioportal-core/blob/1.0.0/src/main/java/org/mskcc/cbio/portal/servlet/CalcCoExp.java)
+- [BioGeneServlet](https://github.com/cBioPortal/cbioportal-core/blob/1.0.0/src/main/java/org/mskcc/cbio/portal/servlet/BioGeneServlet.java)
+- [IGVLinkingJSON](https://github.com/cBioPortal/cbioportal-core/blob/1.0.0/src/main/java/org/mskcc/cbio/portal/servlet/IGVLinkingJSON.java)
 
 cbioportal packaged library org.json.simple / com.googlecode.json-simple.json-simple (version 1.1.1) is used by these cbioportal-core classes:
-- [CalcCoExp](https://github.com/cBioPortal/cbioportal-core/blob/main/src/main/java/org/mskcc/cbio/portal/servlet/CalcCoExp.java)
-- [GetSurvivalDataJSON](https://github.com/cBioPortal/cbioportal-core/blob/main/src/main/java/org/mskcc/cbio/portal/servlet/GetSurvivalDataJSON.java)
-- [IGVLinkingJSON](https://github.com/cBioPortal/cbioportal-core/blob/main/src/main/java/org/mskcc/cbio/portal/servlet/IGVLinkingJSON.java)
-- [GetClinicalData](https://github.com/cBioPortal/cbioportal-core/blob/main/src/main/java/org/mskcc/cbio/portal/web_api/GetClinicalData.java)
+- [CalcCoExp](https://github.com/cBioPortal/cbioportal-core/blob/1.0.0/src/main/java/org/mskcc/cbio/portal/servlet/CalcCoExp.java)
+- [GetSurvivalDataJSON](https://github.com/cBioPortal/cbioportal-core/blob/1.0.0/src/main/java/org/mskcc/cbio/portal/servlet/GetSurvivalDataJSON.java)
+- [IGVLinkingJSON](https://github.com/cBioPortal/cbioportal-core/blob/1.0.0/src/main/java/org/mskcc/cbio/portal/servlet/IGVLinkingJSON.java)
+- [GetClinicalData](https://github.com/cBioPortal/cbioportal-core/blob/1.0.0/src/main/java/org/mskcc/cbio/portal/web_api/GetClinicalData.java)
 
 cbioportal packaged library org.apache.commonsorg.apache.commons.commons-math3 (version 3.6.1) is used by this cbioportal-core class:
-- [CalcCoExp](https://github.com/cBioPortal/cbioportal-core/blob/main/src/main/java/org/mskcc/cbio/portal/servlet/CalcCoExp.java)
+- [CalcCoExp](https://github.com/cBioPortal/cbioportal-core/blob/1.0.0/src/main/java/org/mskcc/cbio/portal/servlet/CalcCoExp.java)
 
 cbioportal packaged library org.slf4j.slf4j-api (latest version) is used by this cbioportal-core class:
-- [AccessControlImpl](https://github.com/cBioPortal/cbioportal-core/blob/main/src/main/java/org/mskcc/cbio/portal/util/internal/AccessControlImpl.java) (transitive dependency through many servlets)
+- [AccessControlImpl](https://github.com/cBioPortal/cbioportal-core/blob/1.0.0/src/main/java/org/mskcc/cbio/portal/util/internal/AccessControlImpl.java) (transitive dependency through many servlets)
 
 cbioportal packaged library org.springframework.security.spring-security.core (latest compatible version)
 and other related such as org.springframework.security.spring-security.web are used in these cbioportal-core classes:
