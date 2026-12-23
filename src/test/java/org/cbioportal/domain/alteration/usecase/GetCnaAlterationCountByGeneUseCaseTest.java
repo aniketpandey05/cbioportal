@@ -40,11 +40,17 @@ class GetCnaAlterationCountByGeneUseCaseTest {
   }
 
   private CopyNumberCountByGene makeCna(String hugo, int alteration, int totalCount, int altered) {
+    return makeCna(hugo, alteration, totalCount, altered, altered);
+  }
+
+  private CopyNumberCountByGene makeCna(
+      String hugo, int alteration, int totalCount, int altered, int alteredOnPanel) {
     CopyNumberCountByGene cna = new CopyNumberCountByGene();
     cna.setHugoGeneSymbol(hugo);
     cna.setAlteration(alteration);
     cna.setTotalCount(totalCount);
     cna.setNumberOfAlteredCases(altered);
+    cna.setNumberOfAlteredCasesOnPanel(alteredOnPanel);
     return cna;
   }
 
@@ -74,6 +80,19 @@ class GetCnaAlterationCountByGeneUseCaseTest {
     CopyNumberCountByGene kras =
         result.stream().filter(c -> "KRAS".equals(c.getHugoGeneSymbol())).findFirst().orElseThrow();
     assertEquals(10, kras.getTotalCount());
+  }
+
+  @Test
+  void combineCopyNumberCounts_mergesOnPanelCounts() throws Exception {
+    // The second TP53 entry has one altered case that is not on the gene panel
+    List<CopyNumberCountByGene> input =
+        List.of(makeCna("TP53", -2, 3, 3, 3), makeCna("TP53", -2, 4, 4, 3));
+
+    List<CopyNumberCountByGene> result = invokeCombine(input);
+
+    assertEquals(1, result.size());
+    assertEquals(7, result.getFirst().getNumberOfAlteredCases());
+    assertEquals(6, result.getFirst().getNumberOfAlteredCasesOnPanel());
   }
 
   @Test

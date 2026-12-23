@@ -82,6 +82,9 @@ public class GetCnaAlterationCountByGeneUseCase extends AbstractAlterationCountB
         CopyNumberCountByGene toUpdate = alterationCountByGeneMap.get(copyNumberKey);
         toUpdate.setNumberOfAlteredCases(
             toUpdate.getNumberOfAlteredCases() + alterationCount.getNumberOfAlteredCases());
+        toUpdate.setNumberOfAlteredCasesOnPanel(
+            toUpdate.getNumberOfAlteredCasesOnPanel()
+                + alterationCount.getNumberOfAlteredCasesOnPanel());
         toUpdate.setTotalCount(toUpdate.getTotalCount() + alterationCount.getTotalCount());
       } else {
         alterationCountByGeneMap.put(copyNumberKey, alterationCount);
