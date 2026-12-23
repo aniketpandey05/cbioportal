@@ -201,17 +201,17 @@ Next, please read the Wiki page on [User Authorization](User-Authorization.md), 
 
 ## Configuring the Login.html Page (not applicable to most external IDPs)
 
-The login page is configurable via the `application.properties` properties `skin.authorization_message` and `skin.login.saml.registration_htm`. 
+The login page is configurable via the `application.properties` properties `skin.authorization_message` and `skin.login.saml.registration_html`. 
 For example in `skin.authorization_message` you can be set to something like this:
 
 ```
 skin.authorization_message= Welcome to this portal. Access to this portal is available to authorized test users at YOUR ORG.  [<a href="https://thehyve.nl/">Request Access</a>].
 ```
 
-and `skin.login.saml.registration_htm` can be set to:
+and `skin.login.saml.registration_html` can be set to:
 
 ```
-skin.login.saml.registration_htm=Sign in via XXXX
+skin.login.saml.registration_html=Sign in via XXXX
 ```
 
 You can also set a standard text in `skin.login.contact_html` that will appear in case of problems: 
