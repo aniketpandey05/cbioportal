@@ -83,9 +83,9 @@ public class GetCancerStudyMetadataUseCase {
    * <ul>
    *   <li>{@link ProjectionType#DETAILED}: Fetches all available metadata for cancer studies.
    *   <li>{@link ProjectionType#SUMMARY}: Fetches a summarized version of the metadata.
-   *   <li>{@link ProjectionType#ID} and {@link ProjectionType#META}: Fetch the summarized metadata
-   *       without resource counts. The controller keeps only the study ids for {@code ID} and only
-   *       the total count for {@code META}.
+   *   <li>{@link ProjectionType#ID}: Fetches only the study ids.
+   *   <li>{@link ProjectionType#META}: Fetches the summarized metadata without resource counts. The
+   *       controller keeps only the total count.
    * </ul>
    *
    * @param projectionType the level of detail to fetch. Determines which repository method is
@@ -110,7 +110,8 @@ public class GetCancerStudyMetadataUseCase {
     List<CancerStudyMetadata> cancerStudyMetaData =
         switch (projectionType) {
           case DETAILED -> studyRepository.getCancerStudiesMetadata(sortAndSearchCriteria);
-          case ID, SUMMARY, META ->
+          case ID -> studyRepository.getCancerStudiesMetadataId(sortAndSearchCriteria);
+          case SUMMARY, META ->
               studyRepository.getCancerStudiesMetadataSummary(sortAndSearchCriteria);
         };
 

@@ -66,6 +66,17 @@ public interface CancerStudyRepository {
   List<CancerStudyMetadata> getCancerStudiesMetadataSummary(
       SortAndSearchCriteria sortAndSearchCriteria);
 
+  /**
+   * Retrieves only the ids of the cancer studies.
+   *
+   * <p>This method returns the same studies as {@link #getCancerStudiesMetadataSummary}, without
+   * reading the columns the ID projection doesn't use.
+   *
+   * @return a list of {@link CancerStudyMetadata} objects where only {@code cancerStudyId} and
+   *     {@code cancerStudyIdentifier} are set. The list may be empty if no studies are found.
+   */
+  List<CancerStudyMetadata> getCancerStudiesMetadataId(SortAndSearchCriteria sortAndSearchCriteria);
+
   List<String> getFilteredStudyIds(StudyViewFilterContext studyViewFilterContext);
 
   CancerStudyMetadata getCancerStudyMetadata(String studyId);

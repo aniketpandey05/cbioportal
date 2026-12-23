@@ -42,7 +42,7 @@ public class GetCancerStudyMetadataUseCaseTest {
   @Test
   public void testExecuteWithProjectionTypeId() {
     CancerStudyMetadata study = mock(CancerStudyMetadata.class);
-    when(cancerStudyRepository.getCancerStudiesMetadataSummary(any(SortAndSearchCriteria.class)))
+    when(cancerStudyRepository.getCancerStudiesMetadataId(any(SortAndSearchCriteria.class)))
         .thenReturn(List.of(study));
 
     List<CancerStudyMetadata> result =

@@ -223,6 +223,23 @@ public record CancerStudyMetadata(
         null);
   }
 
+  /** Creates a study with only its ids, for the ID projection. */
+  public CancerStudyMetadata(Integer cancerStudyId, String cancerStudyIdentifier) {
+    this(
+        cancerStudyId,
+        cancerStudyIdentifier,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null);
+  }
+
   public CancerStudyMetadata(
       CancerStudyMetadata cancerStudyMetadata, List<ResourceCount> resourceCounts) {
     this(

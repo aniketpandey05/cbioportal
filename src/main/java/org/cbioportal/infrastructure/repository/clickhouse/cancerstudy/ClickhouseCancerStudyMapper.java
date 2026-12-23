@@ -47,6 +47,17 @@ public interface ClickhouseCancerStudyMapper {
   List<CancerStudyMetadata> getCancerStudiesMetadataSummary(
       SortAndSearchCriteria sortAndSearchCriteria, List<String> studyIds);
 
+  /**
+   * Retrieves only the ids of the cancer studies that {@link #getCancerStudiesMetadataSummary}
+   * returns for the same criteria.
+   *
+   * @param sortAndSearchCriteria the criteria used for sorting and searching the cancer studies.
+   * @return a list of {@link CancerStudyMetadata} where only the ids are set. The list may be empty
+   *     if no studies match the criteria.
+   */
+  List<CancerStudyMetadata> getCancerStudiesMetadataId(
+      @Param("sortAndSearchCriteria") SortAndSearchCriteria sortAndSearchCriteria);
+
   List<String> getFilteredStudyIds(
       @Param("studyViewFilterContext") StudyViewFilterContext studyViewFilterContext);
 

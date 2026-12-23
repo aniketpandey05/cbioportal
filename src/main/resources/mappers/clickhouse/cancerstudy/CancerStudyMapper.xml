@@ -4,6 +4,16 @@
 <mapper 
     namespace="org.cbioportal.infrastructure.repository.clickhouse.cancerstudy.ClickhouseCancerStudyMapper">
     
+    <!-- Every projection has to match the same studies for a keyword, so they share these terms. -->
+    <sql id="studySearchTerms">
+        <foreach item="item" collection="sortAndSearchCriteria.searchTerm.split(' ')" open="(" separator=") AND (" close=")">
+            cs.name ilike CONCAT('%', #{item}, '%') OR
+            cs.cancer_study_identifier ilike CONCAT('%', #{item}, '%') OR
+            type_of_cancer.name ilike CONCAT('%', #{item}, '%') OR
+            type_of_cancer.type_of_cancer_id ilike CONCAT('%', #{item}, '%')
+        </foreach>
+    </sql>
+
     <select id="getCancerStudiesMetadata"
             resultMap="CancerStudyMetadataResultMap">
         WITH sample_counts as (
@@ -89,12 +99,7 @@
                 <foreach item="item" collection="studyIds" open="(" separator="," close=")">#{item}</foreach>
             </if>
             <if test="sortAndSearchCriteria.isSearchable()">
-                <foreach item="item" collection="sortAndSearchCriteria.searchTerm.split(' ')" open="(" separator=") AND (" close=")">
-                    cs.name ilike CONCAT('%', #{item}, '%') OR
-                    cs.cancer_study_identifier ilike CONCAT('%', #{item}, '%') OR
-                    type_of_cancer.name ilike CONCAT('%', #{item}, '%') OR
-                    type_of_cancer.type_of_cancer_id ilike CONCAT('%', #{item}, '%')
-                </foreach>
+                <include refid="studySearchTerms"/>
             </if>
         </where>
         GROUP BY cs.cancer_study_id, cs.cancer_study_identifier, cs.type_of_cancer_id, cs.name,
@@ -153,12 +158,7 @@
                 <foreach item="item" collection="studyIds" open="(" separator="," close=")">#{item}</foreach>
             </if>
             <if test="sortAndSearchCriteria.isSearchable()">
-                <foreach item="item" collection="sortAndSearchCriteria.searchTerm.split(' ')" open="(" separator=") AND (" close=")">
-                    cs.name ilike CONCAT('%', #{item}, '%') OR
-                    cs.cancer_study_identifier ilike CONCAT('%', #{item}, '%') OR
-                    type_of_cancer.name ilike CONCAT('%', #{item}, '%') OR
-                    type_of_cancer.type_of_cancer_id ilike CONCAT('%', #{item}, '%')
-                </foreach>
+                <include refid="studySearchTerms"/>
             </if>
         </where>
         <choose>
@@ -167,6 +167,52 @@
             </when>
             <when test="sortAndSearchCriteria.isSearchable()">
                 ORDER BY cs.name ASC
+            </when>
+        </choose>
+    </select>
+
+    <!--
+        Returns the same studies as getCancerStudiesMetadataSummary, but only their ids.
+        The inner query names the columns that sortBy can use. ClickHouse only reads the one that is
+        sorted by, since the outer query does not select them.
+    -->
+    <select id="getCancerStudiesMetadataId" resultMap="CancerStudyMetadataIdResultMap">
+        SELECT
+            cancerStudyId,
+            cancerStudyIdentifier
+        FROM (
+            SELECT
+                cs.cancer_study_id AS cancerStudyId,
+                cs.cancer_study_identifier AS cancerStudyIdentifier,
+                cs.type_of_cancer_id AS typeOfCancerId,
+                cs.name AS name,
+                cs.description AS description,
+                cs.public AS public,
+                cs.pmid AS pmid,
+                cs.citation AS citation,
+                cs.groups AS groups,
+                cs.status AS status,
+                cs.import_date AS importDate
+            FROM cancer_study AS cs
+            INNER JOIN reference_genome ON reference_genome.reference_genome_id = cs.reference_genome_id
+            <if test="sortAndSearchCriteria.isSearchable()">
+                INNER JOIN type_of_cancer ON cs.type_of_cancer_id = type_of_cancer.type_of_cancer_id
+            </if>
+            WHERE cs.cancer_study_id IN (
+                SELECT cancer_study_id
+                FROM sample_list
+                WHERE list_id IN (SELECT list_id FROM sample_list_list)
+            )
+            <if test="sortAndSearchCriteria.isSearchable()">
+                AND <include refid="studySearchTerms"/>
+            </if>
+        ) AS studies
+        <choose>
+            <when test="sortAndSearchCriteria.isSortable()">
+                ORDER BY ${sortAndSearchCriteria.sortField} ${sortAndSearchCriteria.sortOrder}
+            </when>
+            <when test="sortAndSearchCriteria.isSearchable()">
+                ORDER BY name ASC
             </when>
         </choose>
     </select>
@@ -219,6 +265,14 @@
             <arg column="importDate" javaType="java.util.Date" />
             <arg column="allSampleCount" javaType="int" />
             <arg column="referenceGenome" javaType="String" />
+        </constructor>
+    </resultMap>
+
+    <resultMap id="CancerStudyMetadataIdResultMap"
+               type="org.cbioportal.domain.cancerstudy.CancerStudyMetadata">
+        <constructor>
+            <idArg column="cancerStudyId" javaType="int" />
+            <arg column="cancerStudyIdentifier" javaType="String" />
         </constructor>
     </resultMap>
 

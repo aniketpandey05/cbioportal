@@ -62,6 +62,21 @@ public class ClickhouseCancerStudyRepository implements CancerStudyRepository {
   }
 
   /**
+   * Retrieves only the ids of the cancer studies.
+   *
+   * @param sortAndSearchCriteria the criteria used for sorting and searching the cancer studies.
+   * @return a list of {@link CancerStudyMetadata} where only the ids are set
+   */
+  @Override
+  @Cacheable(
+      cacheResolver = "staticRepositoryCacheOneResolver",
+      condition = "@cacheEnabledConfig.getEnabledClickhouse()")
+  public List<CancerStudyMetadata> getCancerStudiesMetadataId(
+      SortAndSearchCriteria sortAndSearchCriteria) {
+    return cancerStudyMapper.getCancerStudiesMetadataId(sortAndSearchCriteria);
+  }
+
+  /**
    * Retrieves detailed metadata for a single cancer study by its identifier.
    *
    * @param studyId the cancer study identifier to look up
